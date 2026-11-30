@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../css/Dashboard.css";
 
 const API_URL = (
@@ -10,13 +10,13 @@ const navItems = [
   "Home",
   "Plan",
   "Chat",
-  "Progress",
   "Recipes",
-  "Explore",
   "Profile",
 ];
 
 export default function Dashboard() {
+  const navigate = useNavigate();
+
   const [user, setUser] = useState(null);
   const [plan, setPlan] = useState(null);
   const [selectedDay, setSelectedDay] = useState(0);
@@ -46,13 +46,16 @@ export default function Dashboard() {
           }
         }
 
-        const response = await fetch(`${API_URL}/api/plan/current`, {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        });
+        const response = await fetch(
+          `${API_URL}/api/plan/current`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
 
         const data = await response.json();
 
@@ -71,7 +74,8 @@ export default function Dashboard() {
 
         if (!cancelled) {
           setError(
-            err.message || "Something went wrong while loading your dashboard."
+            err.message ||
+              "Something went wrong while loading your dashboard."
           );
         }
       } finally {
@@ -104,6 +108,7 @@ export default function Dashboard() {
   });
 
   const days = Array.isArray(plan?.days) ? plan.days : [];
+
   const day = days[selectedDay] || days[0] || null;
 
   const formatDay = (date) => {
@@ -117,21 +122,68 @@ export default function Dashboard() {
     });
   };
 
+  // Navigation handler
+  const handleNavClick = (item) => {
+    setActiveNav(item);
+
+    if (item === "Profile") {
+      navigate("/profile");
+      return;
+    }
+
+    if (item === "Home") {
+      navigate("/dashboard");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
+      return;
+    }
+
+    if (item === "Plan") {
+      document.getElementById("today-plan")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      return;
+    }
+
+    if (item === "Chat" || item === "Recipes") {
+      // These sections will be implemented separately.
+      return;
+    }
+  };
+
+  const userName =
+    user?.name ||
+    user?.fullName ||
+    user?.username ||
+    "friend";
+
+  // Loading screen
   if (loading) {
     return (
       <div className="dashboard-message">
         <div className="loading-heart">♡</div>
+
         <h2>Preparing your wellness space...</h2>
+
         <p>Loading your personal plan.</p>
       </div>
     );
   }
 
+  // Error screen
   if (error) {
     return (
       <div className="dashboard-message">
         <h2>Let's get things ready</h2>
+
         <p>{error}</p>
+
         <button
           type="button"
           className="primary-button"
@@ -143,25 +195,31 @@ export default function Dashboard() {
     );
   }
 
+  // Empty plan screen
   if (!plan || !day || days.length === 0) {
     return (
       <div className="dashboard-message">
         <h2>Your wellness plan isn't ready yet</h2>
+
         <p>
           Complete your questionnaire and generate your personalized plan.
         </p>
+
+        <button
+          type="button"
+          className="primary-button"
+          onClick={() => navigate("/profile")}
+        >
+          View Profile
+        </button>
       </div>
     );
   }
 
-  const userName =
-    user?.name ||
-    user?.fullName ||
-    user?.username ||
-    "friend";
-
+  // Main Dashboard
   return (
     <div className="friendly-app">
+      {/* Sidebar */}
       <aside className="sidebar">
         <div className="brand">Friendly Me ♡</div>
 
@@ -173,15 +231,7 @@ export default function Dashboard() {
               className={`nav-item ${
                 activeNav === item ? "active" : ""
               }`}
-              onClick={() => {
-                setActiveNav(item);
-
-                if (item === "Plan") {
-                  document.getElementById("today-plan")?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                }
-              }}
+              onClick={() => handleNavClick(item)}
             >
               <span className="nav-dot" />
               {item}
@@ -194,13 +244,17 @@ export default function Dashboard() {
         </p>
       </aside>
 
+      {/* Main Content */}
       <main className="dashboard-main">
+        {/* Header */}
         <header className="dashboard-header">
           <div>
             <p className="date-label">{formattedDate}</p>
+
             <h1>
               {greeting}, {userName} ♡
             </h1>
+
             <p className="subtitle">
               {plan.summary ||
                 "A little care for yourself, one day at a time."}
@@ -212,26 +266,37 @@ export default function Dashboard() {
           </button>
         </header>
 
+        {/* Dashboard Grid */}
         <div className="dashboard-grid">
+
+          {/* Note */}
           <section className="card note-card span-two">
             <p className="eyebrow">A NOTE FOR YOU</p>
+
             <h2>{day.theme || "Your gentle focus"}</h2>
+
             <p>
-              {day.gentleTip || "Take today one step at a time."}
+              {day.gentleTip ||
+                "Take today one step at a time."}
             </p>
           </section>
 
+          {/* Wellness Plan Progress */}
           <section className="card cycle-card">
             <p className="card-label">Your wellness plan</p>
+
             <div className="cycle-ring">
               <span className="ring-placeholder">♡</span>
             </div>
+
             <h3>
               Day {day.dayNumber || selectedDay + 1} of {days.length}
             </h3>
+
             <p className="success-text">{formatDay(day.date)}</p>
           </section>
 
+          {/* Water Tracker */}
           <section className="card water-card">
             <p className="card-label">Water tracker</p>
 
@@ -260,30 +325,42 @@ export default function Dashboard() {
             </p>
           </section>
 
+          {/* Breakfast */}
           <section className="card recipe-card">
             <div className="recipe-art" aria-hidden="true">
               ♡
             </div>
+
             <div>
               <p className="eyebrow green">FROM YOUR PLAN</p>
+
               <h3>
-                {day.meals?.breakfast || "Breakfast not available"}
+                {day.meals?.breakfast ||
+                  "Breakfast not available"}
               </h3>
-              <p className="small-muted">Breakfast suggestion</p>
+
+              <p className="small-muted">
+                Breakfast suggestion
+              </p>
             </div>
           </section>
 
+          {/* Affirmation */}
           <section className="card affirmation-card">
             <p className="eyebrow">TODAY'S REMINDER</p>
+
             <h3>
-              {day.gentleTip || "You deserve patience and care."}
+              {day.gentleTip ||
+                "You deserve patience and care."}
             </h3>
           </section>
 
+          {/* Weekly Plan */}
           <section className="card week-card span-two">
             <div className="section-heading">
               <div>
                 <h2>Your week, gently</h2>
+
                 <p className="small-muted">
                   Select a date to view that day's plan.
                 </p>
@@ -307,6 +384,7 @@ export default function Dashboard() {
                       height: `${42 + (index % 4) * 13}px`,
                     }}
                   />
+
                   <span className="week-label">
                     {formatDay(item.date)}
                   </span>
@@ -315,27 +393,39 @@ export default function Dashboard() {
             </div>
           </section>
 
+          {/* Today's Detailed Plan */}
           <section className="card today-card" id="today-plan">
             <h2>{formatDay(day.date)}'s plan</h2>
+
             <p className="selected-theme">{day.theme}</p>
 
             <div className="plan-row">
               <strong>Breakfast</strong>
-              <span>{day.meals?.breakfast || "Not specified"}</span>
+
+              <span>
+                {day.meals?.breakfast || "Not specified"}
+              </span>
             </div>
 
             <div className="plan-row">
               <strong>Lunch</strong>
-              <span>{day.meals?.lunch || "Not specified"}</span>
+
+              <span>
+                {day.meals?.lunch || "Not specified"}
+              </span>
             </div>
 
             <div className="plan-row">
               <strong>Dinner</strong>
-              <span>{day.meals?.dinner || "Not specified"}</span>
+
+              <span>
+                {day.meals?.dinner || "Not specified"}
+              </span>
             </div>
 
             <div className="plan-row">
               <strong>Snacks</strong>
+
               <span>
                 {Array.isArray(day.meals?.snacks)
                   ? day.meals.snacks.join(", ")
@@ -345,25 +435,37 @@ export default function Dashboard() {
 
             <div className="plan-row">
               <strong>Movement</strong>
-              <span>{day.workout?.activity || "Not specified"}</span>
+
+              <span>
+                {day.workout?.activity || "Not specified"}
+              </span>
             </div>
 
             <div className="plan-row">
               <strong>Duration</strong>
+
               <span>
                 {day.workout?.durationMinutes ?? "—"}
-                {day.workout?.durationMinutes != null ? " minutes" : ""}
+                {day.workout?.durationMinutes != null
+                  ? " minutes"
+                  : ""}
               </span>
             </div>
 
             <div className="plan-row">
               <strong>Intensity</strong>
-              <span>{day.workout?.intensity || "Not specified"}</span>
+
+              <span>
+                {day.workout?.intensity || "Not specified"}
+              </span>
             </div>
 
             <div className="plan-row">
               <strong>Sleep</strong>
-              <span>{day.sleepGoal || "Not specified"}</span>
+
+              <span>
+                {day.sleepGoal || "Not specified"}
+              </span>
             </div>
 
             {day.workout?.alternative && (
@@ -373,26 +475,36 @@ export default function Dashboard() {
             )}
           </section>
 
+          {/* Emotional Check-In */}
           <section className="card emotional-card span-two">
             <p className="eyebrow">A MOMENT FOR YOU</p>
+
             <h3>
-              {day.emotionalCheckIn || "How are you feeling today?"}
+              {day.emotionalCheckIn ||
+                "How are you feeling today?"}
             </h3>
+
             <p>
-              {day.gentleTip || "Be kind to yourself today."}
+              {day.gentleTip ||
+                "Be kind to yourself today."}
             </p>
           </section>
 
+          {/* Daily Goal */}
           <section className="card tip-card">
             <p className="eyebrow">TODAY'S LITTLE GOAL</p>
+
             <h3>
-              {day.workout?.activity || "Choose a comfortable movement"}
+              {day.workout?.activity ||
+                "Choose a comfortable movement"}
             </h3>
+
             <p className="small-muted">
               {day.workout?.durationMinutes ?? 0} minutes ·{" "}
               {day.workout?.intensity || "gentle"}
             </p>
           </section>
+
         </div>
       </main>
     </div>
