@@ -98,7 +98,7 @@ export default function Auth({ mode = "login" }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-rose-500 p-3 font-semibold text-white hover:bg-rose-600 disabled:opacity-60"
+          className="w-full rounded-lg bg-rose-500 p-3  font-semibold text-white hover:bg-rose-600 disabled:opacity-60"
         >
           {loading ? "Please wait..." : isSignup ? "Sign up" : "Log in"}
         </button>
@@ -107,7 +107,7 @@ export default function Auth({ mode = "login" }) {
           {isSignup ? "Already have an account?" : "New to Friendly Me?"}{" "}
           <button
             type="button"
-            className="font-semibold text-rose-600"
+            className="font-semibold text-rose-600 "
             onClick={() => {
               setIsSignup(!isSignup);
               setError("");
