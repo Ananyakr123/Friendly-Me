@@ -1,0 +1,232 @@
+.friendly-chat {
+    font-family: "Nunito Sans", sans-serif;
+  }
+  
+  /* Floating button */
+  .chat-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+  
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  
+    background: #78566f;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 20px;
+  
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(75, 48, 67, 0.18);
+  }
+  
+  .chat-toggle > span:first-child {
+    font-size: 22px;
+  }
+  
+  .chat-toggle-text {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .chat-toggle:hover {
+    background: #65465d;
+  }
+  
+  /* Chat window */
+  .chat-window {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+  
+    width: 340px;
+    height: 440px;
+    max-height: calc(100vh - 40px);
+  
+    display: flex;
+    flex-direction: column;
+  
+    background: #fffdfc;
+    border: 1px solid #eadde5;
+    border-radius: 16px;
+  
+    box-shadow: 0 8px 35px rgba(70, 45, 63, 0.15);
+    overflow: hidden;
+  }
+  
+  /* Header */
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    padding: 15px 17px;
+    background: #f6eaf0;
+    border-bottom: 1px solid #eee0e8;
+  }
+  
+  .chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .chat-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    background: white;
+    color: #a77d96;
+    font-size: 23px;
+  }
+  
+  .chat-header h3 {
+    margin: 0;
+    color: #593e52;
+    font-size: 15px;
+  }
+  
+  .chat-header p {
+    margin: 3px 0 0;
+    color: #927d8d;
+    font-size: 11px;
+  }
+  
+  .chat-close {
+    background: none;
+    border: none;
+    color: #77566f;
+    font-size: 26px;
+    cursor: pointer;
+  }
+  
+  /* Message area */
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+  
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  
+    padding: 15px;
+    background: #fffaf8;
+  }
+  
+  .chat-message {
+    max-width: 85%;
+    padding: 11px 13px;
+    border-radius: 13px;
+  
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  
+  .bot-message {
+    align-self: flex-start;
+    background: #f2eaf0;
+    color: #594657;
+    border-bottom-left-radius: 4px;
+  }
+  
+  .user-message {
+    align-self: flex-end;
+    background: #dfc9da;
+    color: #523d4e;
+    border-bottom-right-radius: 4px;
+  }
+  
+  .typing {
+    color: #9a8496;
+    font-style: italic;
+  }
+  
+  .chat-error {
+    color: #a34f5b;
+    font-size: 12px;
+    padding: 8px;
+  }
+  
+  .chat-error button {
+    margin-left: 8px;
+    border: none;
+    background: transparent;
+    color: #77566f;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  
+  /* Input area */
+  .chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #eee4eb;
+  }
+  
+  .chat-input-area input {
+    flex: 1;
+    min-width: 0;
+  
+    border: 1px solid #eadde5;
+    border-radius: 22px;
+    outline: none;
+  
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #594657;
+    background: #fffafc;
+  }
+  
+  .chat-input-area input:focus {
+    border-color: #b895ac;
+  }
+  
+  .chat-input-area button {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  
+    border: none;
+    border-radius: 50%;
+    background: #79566f;
+    color: white;
+  
+    font-size: 20px;
+    cursor: pointer;
+  }
+  
+  .chat-input-area button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  
+  /* Mobile */
+  @media (max-width: 480px) {
+    .chat-window {
+      width: calc(100vw - 24px);
+      height: min(460px, calc(100vh - 100px));
+      right: 12px;
+      bottom: 12px;
+    }
+  
+    .chat-toggle {
+      right: 16px;
+      bottom: 16px;
+    }
+  }

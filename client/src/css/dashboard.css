@@ -5,7 +5,6 @@
   font-family: "Nunito Sans", sans-serif;
   color: #3a1f33;
   background: #fff6f5;
- 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -32,6 +31,8 @@ button:focus-visible {
   min-height: 100vh;
   background: #fff6f5;
 }
+
+/* SIDEBAR */
 
 .sidebar {
   position: fixed;
@@ -97,18 +98,29 @@ button:focus-visible {
   line-height: 1.7;
 }
 
+/* DASHBOARD MAIN */
+
 .dashboard-main {
   margin-left: 260px;
   padding: 36px 40px 48px;
   min-width: 0;
 }
 
+/* HEADER */
+
 .dashboard-header {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   margin-bottom: 32px;
+  width: 100%;
+}
+
+.dashboard-header > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .date-label,
@@ -133,7 +145,34 @@ button:focus-visible {
 
 .subtitle {
   margin: 8px 0 0;
+  line-height: 1.6;
 }
+
+/* HEADER BUTTON CONTAINER */
+
+.header-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 12px;
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: max-content;
+}
+
+.header-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* CHECK IN BUTTON */
 
 .primary-button {
   border: 0;
@@ -155,6 +194,27 @@ button:focus-visible {
 .primary-button:active {
   transform: scale(0.97);
 }
+
+/* TALK TO MIA BUTTON */
+
+.mia-button {
+  border: 1px solid #ead5df;
+  border-radius: 999px;
+  background: #f5e8ed;
+  color: #80566a;
+  padding: 13px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.mia-button:hover {
+  background: #eedbe4;
+  transform: translateY(-2px);
+}
+
+/* DASHBOARD GRID */
 
 .dashboard-grid {
   display: grid;
@@ -179,6 +239,8 @@ button:focus-visible {
 .span-two {
   grid-column: span 2;
 }
+
+/* NOTE CARD */
 
 .note-card {
   background: #8e3f72;
@@ -214,6 +276,8 @@ button:focus-visible {
   color: #ffffffd9;
   font-size: 14px;
 }
+
+/* CYCLE CARD */
 
 .cycle-card {
   display: flex;
@@ -261,6 +325,8 @@ button:focus-visible {
   text-align: center;
 }
 
+/* WATER TRACKER */
+
 .water-count {
   display: flex;
   align-items: baseline;
@@ -303,6 +369,8 @@ button:focus-visible {
   transform: scale(1.12);
 }
 
+/* RECIPE CARD */
+
 .small-muted {
   font-size: 13px;
   line-height: 1.6;
@@ -339,6 +407,8 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+/* AFFIRMATION CARD */
+
 .affirmation-card {
   background: #f7e3eb;
   display: flex;
@@ -351,6 +421,8 @@ button:focus-visible {
   font-size: 21px;
   font-weight: 700;
 }
+
+/* WEEKLY PLAN */
 
 .week-card {
   min-height: 280px;
@@ -406,6 +478,8 @@ button:focus-visible {
   font-size: 12px;
 }
 
+/* TODAY'S PLAN */
+
 .today-card h2 {
   margin-bottom: 8px;
 }
@@ -450,6 +524,8 @@ button:focus-visible {
   line-height: 1.6;
 }
 
+/* EMOTIONAL CARD */
+
 .emotional-card {
   background: #fff;
 }
@@ -464,6 +540,8 @@ button:focus-visible {
   line-height: 1.7;
 }
 
+/* TIP CARD */
+
 .tip-card {
   background: #fdf0f4;
 }
@@ -471,6 +549,8 @@ button:focus-visible {
 .tip-card .small-muted {
   margin-bottom: 0;
 }
+
+/* LOADING AND ERROR */
 
 .dashboard-message {
   min-height: 100vh;
@@ -504,6 +584,152 @@ button:focus-visible {
   }
 }
 
+/* MIA CHAT WINDOW */
+
+.mia-chat-window {
+  position: fixed;
+  left: 284px;
+  bottom: 24px;
+  width: 340px;
+  height: 440px;
+  max-height: calc(100vh - 48px);
+  background: #fffdfc;
+  border: 1px solid #eadde2;
+  border-radius: 16px;
+  box-shadow: 0 8px 35px rgba(70, 40, 55, 0.16);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+/* CHAT HEADER */
+
+.mia-chat-header {
+  background: #f5e8ed;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mia-chat-header div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mia-chat-header strong {
+  color: #70485d;
+  font-size: 16px;
+}
+
+.mia-chat-header span {
+  color: #987b89;
+  font-size: 12px;
+}
+
+.mia-close {
+  background: transparent;
+  border: none;
+  color: #80566a;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.mia-close:hover {
+  background: #eedbe4;
+}
+
+/* CHAT MESSAGES */
+
+.mia-chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fffdfc;
+}
+
+.mia-message {
+  max-width: 85%;
+  padding: 10px 13px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bot-message {
+  align-self: flex-start;
+  background: #f3edf5;
+  color: #514456;
+  border-bottom-left-radius: 4px;
+}
+
+.user-message {
+  align-self: flex-end;
+  background: #f4e2e9;
+  color: #70485d;
+  border-bottom-right-radius: 4px;
+}
+
+.mia-error {
+  color: #b44b55;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* CHAT INPUT */
+
+.mia-chat-form {
+  padding: 12px;
+  border-top: 1px solid #eee5e9;
+  display: flex;
+  gap: 8px;
+  background: #fffdfc;
+}
+
+.mia-chat-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #eadde2;
+  border-radius: 20px;
+  padding: 10px 13px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.mia-chat-form input:focus {
+  border-color: #c99caf;
+}
+
+.mia-chat-form button {
+  border: none;
+  background: #80566a;
+  color: white;
+  padding: 9px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.mia-chat-form button:hover {
+  background: #70445a;
+}
+
+.mia-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* TABLET */
+
 @media (max-width: 1200px) {
   .dashboard-main {
     padding: 30px 26px;
@@ -516,7 +742,23 @@ button:focus-visible {
   .span-two {
     grid-column: span 2;
   }
+
+  .dashboard-header {
+    gap: 16px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-actions .primary-button,
+  .header-actions .mia-button {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
 }
+
+/* MOBILE NAVIGATION */
 
 @media (max-width: 760px) {
   .sidebar {
@@ -569,11 +811,27 @@ button:focus-visible {
     font-size: 26px;
   }
 
+  .header-actions {
+    flex-wrap: nowrap;
+    width: max-content;
+  }
+
   .dashboard-header .primary-button {
     padding: 11px 14px;
     font-size: 13px;
   }
+
+  .mia-chat-window {
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    width: auto;
+    height: 440px;
+    max-height: calc(100vh - 110px);
+  }
 }
+
+/* SMALL MOBILE */
 
 @media (max-width: 560px) {
   .dashboard-grid {
@@ -587,10 +845,21 @@ button:focus-visible {
 
   .dashboard-header {
     flex-direction: column;
+    align-items: flex-start;
   }
 
-  .dashboard-header .primary-button {
-    align-self: flex-start;
+  .header-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .header-actions .primary-button,
+  .header-actions .mia-button {
+    padding: 11px 14px;
+    font-size: 13px;
   }
 
   .card {
@@ -614,4 +883,717 @@ button:focus-visible {
   .week-chart {
     gap: 6px;
   }
+}
+
+.sidebar-mia-button {
+  display: block;
+  position: relative;
+  z-index: 10000;
+  pointer-events: auto;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: 1px solid #ead5df;
+  border-radius: 999px;
+  background: #f7e3eb;
+  color: #8e3f72;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.sidebar-mia-button:hover {
+  background: #eed5e1;
+}
+
+.mia-chat-window {
+  position: fixed;
+  left: 280px;
+  bottom: 24px;
+  width: 340px;
+  height: 440px;
+  max-height: calc(100vh - 48px);
+  background: #fffdfc;
+  border: 1px solid #eadde2;
+  border-radius: 16px;
+  box-shadow: 0 8px 35px rgba(70, 40, 55, 0.18);
+  display: flex;
+  flex-direction: column;
+  z-index: 99999;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.mia-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.mia-chat-form {
+  display: flex;
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .sidebar-mia-button {
+    display: block;
+  }
+
+  .mia-chat-window {
+    left: 12px;
+    right: 12px;
+    bottom: 20px;
+    width: auto;
+    height: 440px;
+    max-height: calc(100vh - 40px);
+  }
+}
+
+
+
+/* ==============================
+   MIA CHAT SECTION
+================================ */
+
+
+/* MIA CHAT */
+
+.mia-chat-section {
+  width: 100%;
+  max-width: 1000px;
+  margin: 55px auto;
+  padding: 30px;
+  scroll-margin-top: 30px;
+}
+
+.mia-section-heading {
+  margin-bottom: 24px;
+}
+
+.mia-section-heading h2 {
+  color: #56334c;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.mia-section-heading p:last-child {
+  color: #927e8b;
+  font-size: 14px;
+}
+
+.mia-chatbox {
+  width: 100%;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffdfc;
+  border: 1px solid #eadde3;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(80, 45, 65, 0.07);
+}
+
+.mia-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: #fbf0f4;
+  border-bottom: 1px solid #f0e1e7;
+}
+
+.mia-chat-header strong {
+  display: block;
+  color: #603b53;
+  font-size: 17px;
+}
+
+.mia-chat-header span {
+  display: block;
+  margin-top: 4px;
+  color: #9b8291;
+  font-size: 12px;
+}
+
+.mia-chat-header .mia-status {
+  color: #659477;
+  font-weight: 700;
+}
+
+.mia-chat-messages {
+  flex: 1;
+  min-height: 320px;
+  max-height: 450px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  background: #fffdfc;
+}
+
+.mia-message {
+  max-width: 75%;
+  padding: 13px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.bot-message {
+  align-self: flex-start;
+  background: #f7edf2;
+  color: #65475a;
+  border-bottom-left-radius: 5px;
+}
+
+.user-message {
+  align-self: flex-end;
+  background: #ead5e2;
+  color: #59364e;
+  border-bottom-right-radius: 5px;
+}
+
+.mia-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  background: #fff;
+  border-top: 1px solid #f0e2e7;
+}
+
+.mia-chat-form input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid #e8d9e1;
+  border-radius: 30px;
+  outline: none;
+  background: #fffdfc;
+  color: #563b4d;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.mia-chat-form input:focus {
+  border-color: #bb83a1;
+}
+
+.mia-chat-form button {
+  height: 46px;
+  min-width: 90px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 30px;
+  background: #a65e86;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mia-chat-form button:hover {
+  background: #8f4d73;
+}
+
+.mia-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mia-error {
+  color: #bd5260;
+  font-size: 13px;
+}
+
+.mia-footer-note {
+  margin-top: 16px;
+  text-align: center;
+  color: #a18c99;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .mia-chat-section {
+    padding: 20px 12px;
+  }
+
+  .mia-chatbox {
+    min-height: 430px;
+  }
+
+  .mia-chat-messages {
+    padding: 18px 14px;
+  }
+
+  .mia-message {
+    max-width: 90%;
+  }
+
+  .mia-chat-form {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* =================================
+   MIA - BOTTOM DASHBOARD CHAT
+================================= */
+
+.mia-chat-section {
+  width: 100%;
+  max-width: 1050px;
+  margin: 55px auto 30px;
+  padding: 0 10px;
+  scroll-margin-top: 30px;
+}
+
+.mia-section-heading {
+  margin-bottom: 22px;
+}
+
+.mia-section-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.mia-section-heading h2 {
+  color: #56334c;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.mia-section-heading > p:last-child {
+  color: #927e8b;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Main chat container */
+
+.mia-chatbox {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffdfc;
+  border: 1px solid #eadde3;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(80, 45, 65, 0.07);
+}
+
+/* Header */
+
+.mia-chatbox .mia-chat-header {
+  flex-shrink: 0;
+  min-height: 76px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: #fbf0f4;
+  border-bottom: 1px solid #f0e1e7;
+}
+
+.mia-chatbox .mia-chat-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mia-chatbox .mia-chat-header strong {
+  color: #603b53;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.mia-chatbox .mia-chat-header span {
+  display: block;
+  margin: 0;
+  color: #9b8291;
+  font-size: 12px;
+}
+
+.mia-chatbox .mia-chat-header .mia-status {
+  color: #659477;
+  font-weight: 700;
+}
+
+/* Messages area */
+
+.mia-chatbox .mia-chat-messages {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  background: #fffdfc;
+}
+
+.mia-chatbox .mia-message {
+  max-width: 75%;
+  width: fit-content;
+  padding: 13px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mia-chatbox .bot-message {
+  align-self: flex-start;
+  background: #f7edf2;
+  color: #65475a;
+  border-bottom-left-radius: 5px;
+}
+
+.mia-chatbox .user-message {
+  align-self: flex-end;
+  background: #ead5e2;
+  color: #59364e;
+  border-bottom-right-radius: 5px;
+}
+
+/* Input area */
+
+.mia-chatbox .mia-chat-form {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 17px 22px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-top: 1px solid #f0e2e7;
+}
+
+.mia-chatbox .mia-chat-form input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid #e8d9e1;
+  border-radius: 30px;
+  outline: none;
+  background: #fffdfc;
+  color: #563b4d;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.mia-chatbox .mia-chat-form input:focus {
+  border-color: #bb83a1;
+}
+
+.mia-chatbox .mia-chat-form input::placeholder {
+  color: #b49eaa;
+}
+
+.mia-chatbox .mia-chat-form button {
+  flex: 0 0 auto;
+  width: auto;
+  height: 46px;
+  min-width: 90px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 30px;
+  background: #a65e86;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mia-chatbox .mia-chat-form button:hover {
+  background: #8f4d73;
+}
+
+.mia-chatbox .mia-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Error and footer */
+
+.mia-chatbox .mia-error {
+  margin: 0;
+  padding: 8px;
+  color: #bd5260;
+  font-size: 13px;
+}
+
+.mia-footer-note {
+  margin-top: 16px;
+  text-align: center;
+  color: #a18c99;
+  font-size: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .mia-chat-section {
+    padding: 0;
+    margin-top: 35px;
+  }
+
+  .mia-section-heading h2 {
+    font-size: 23px;
+  }
+
+  .mia-chatbox {
+    height: 460px;
+  }
+
+  .mia-chatbox .mia-chat-messages {
+    padding: 18px 14px;
+  }
+
+  .mia-chatbox .mia-message {
+    max-width: 90%;
+  }
+
+  .mia-chatbox .mia-chat-form {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .mia-chatbox .mia-chat-form input {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  .mia-chatbox .mia-chat-form button {
+    min-width: 70px;
+    padding: 0 15px;
+  }
+}
+
+/* DAILY STREAK */
+
+.streak-counter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 8px;
+  padding: 13px 17px;
+  background: #fff5ed;
+  border-radius: 14px;
+  color: #70485d;
+}
+
+.streak-counter > span {
+  font-size: 24px;
+}
+
+.streak-counter strong {
+  font-size: 15px;
+}
+
+.streak-counter small {
+  margin-left: auto;
+  color: #987b89;
+  font-size: 12px;
+}
+
+.week-day {
+  gap: 5px;
+}
+
+.week-fire {
+  display: block;
+  height: 25px;
+  font-size: 19px;
+  line-height: 25px;
+}
+
+.done-day-button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 30px;
+  background: #8e3f72;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.done-day-button:hover {
+  background: #74315c;
+  transform: translateY(-2px);
+}
+
+.done-day-button.completed {
+  background: #e8f1e9;
+  color: #477451;
+  cursor: default;
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  .streak-counter {
+    flex-wrap: wrap;
+  }
+
+  .streak-counter small {
+    width: 100%;
+    margin-left: 34px;
+  }
+}
+
+/* Streak counter */
+.streak-counter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0 35px;
+  color: #59364e;
+  font-size: 13px;
+}
+
+.streak-fire {
+  font-size: 21px;
+  margin-right: 2px;
+}
+
+.streak-counter strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #8f3e72;
+}
+
+.streak-counter > span:last-child {
+  font-size: 13px;
+}
+
+/* Calendar bars */
+.week-day {
+  position: relative;
+}
+
+.week-streak-icon {
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.week-day.completed .week-bar {
+  background: #a65e86;
+}
+
+/* Done for the day button */
+.done-day-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #a65e86;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.done-day-button:hover {
+  background: #8f4d73;
+}
+
+.done-day-button:disabled {
+  background: #f5e6ed;
+  color: #8f4d73;
+  cursor: default;
+}
+
+/* Weekly calendar streak */
+.streak-counter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 14px 0 35px;
+  color: #59364e;
+  font-size: 13px;
+}
+
+.streak-fire {
+  font-size: 21px;
+}
+
+.streak-counter strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #8f3e72;
+}
+
+/* Calendar day bars */
+.week-day {
+  position: relative;
+}
+
+.week-streak-icon {
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.week-day.completed .week-bar {
+  background: #a65e86;
+}
+
+/* Done button inside calendar */
+.week-card .done-day-button {
+  display: block;
+  width: 100%;
+  margin-top: 35px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #a65e86;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.week-card .done-day-button:hover {
+  background: #8f4d73;
+}
+
+.week-card .done-day-button:disabled {
+  background: #f5e6ed;
+  color: #8f4d73;
+  cursor: default;
 }
